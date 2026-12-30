@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="نفس تازه؛ همراهی برای کاهش تدریجی مصرف سیگار و مدیریت وسوسه">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="نفس تازه">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='32' fill='%23131d35'/%3E%3Ccircle cx='64' cy='64' r='34' fill='%234fd1c5' opacity='.18'/%3E%3Cpath d='M64 25c-18 17-28 29-28 43a28 28 0 0 0 56 0C92 54 82 42 64 25Z' fill='%234fd1c5'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23131d35'/%3E%3Cpath d='M64 25c-18 17-28 29-28 43a28 28 0 0 0 56 0C92 54 82 42 64 25Z' fill='%234fd1c5'/%3E%3C/svg%3E">
+  <link rel="manifest" id="dynamic-manifest">
+  <title>نفس تازه | همراه ترک سیگار</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090e1b;
+      --surface: #111a2d;
+      --surface-2: #17233a;
+      --surface-3: #1d2b45;
+      --line: rgba(179, 199, 230, .13);
+      --text: #edf4ff;
+      --muted: #9eacc2;
+      --teal: #4fd1c5;
+      --teal-2: #2aa99e;
+      --blue: #82aaff;
+      --amber: #f6c56a;
+      --red: #ff7e88;
+      --green: #83d6a5;
+      --radius: 20px;
+      --shadow: 0 18px 55px rgba(0,0,0,.24);
+      font-family: Tahoma, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background: radial-gradient(900px 500px at 85% -10%, rgba(52,112,148,.17), transparent 62%), var(--bg);
+      font-size: 15px; line-height: 1.75;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+    .hidden { display: none !important; }
+    .app-shell { width: min(100%, 790px); min-height: 100vh; margin: 0 auto; padding: 0 16px 112px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding: max(18px, env(safe-area-inset-top)) 2px 18px; }
+    .brand { display:flex; align-items:center; gap:11px; min-width:0; }
+    .brand-mark { width:43px; height:43px; display:grid; place-items:center; border-radius:15px; background:linear-gradient(145deg,#193c4e,#14233e); color:var(--teal); font-size:24px; box-shadow:inset 0 0 0 1px rgba(79,209,197,.16); }
+    .brand h1 { font-size:18px; margin:0; font-weight:800; letter-spacing:-.3px; }
+    .brand p { margin:0; color:var(--muted); font-size:11px; }
+    .date-pill { border:1px solid var(--line); background:rgba(255,255,255,.025); color:var(--muted); border-radius:999px; padding:6px 11px; font-size:11px; white-space:nowrap; }
+    main { min-height: 50vh; }
+    .page-heading { margin:6px 0 15px; }
+    .page-heading h2 { margin:0; font-size:22px; letter-spacing:-.5px; }
+    .page-heading p { margin:3px 0 0; color:var(--muted); font-size:12px; }
+    .grid { display:grid; gap:13px; }
+    .grid.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .card { background:linear-gradient(145deg,rgba(23,35,58,.96),rgba(15,24,41,.98)); border:1px solid var(--line); border-radius:var(--radius); padding:17px; box-shadow:var(--shadow); min-width:0; }
+    .card.flat { box-shadow:none; background:rgba(17,26,45,.8); }
+    .card h3 { margin:0 0 8px; font-size:14px; }
+    .eyebrow { color:var(--muted); font-size:11px; margin:0 0 4px; }
+    .muted { color:var(--muted); }
+    .small { font-size:11px; }
+    .tiny { font-size:10px; }
+    .big-number { font-size:34px; font-weight:800; line-height:1.25; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
+    .money { font-size:25px; font-weight:800; letter-spacing:-.5px; }
+    .teal { color:var(--teal); }
+    .green { color:var(--green); }
+    .amber { color:var(--amber); }
+    .red { color:var(--red); }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .row.wrap { flex-wrap:wrap; }
+    .spacer { height:13px; }
+    .progress { height:8px; border-radius:20px; overflow:hidden; background:rgba(255,255,255,.075); margin-top:10px; }
+    .progress > span { display:block; height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,var(--teal-2),var(--teal)); transition:width .35s ease; }
+    .progress.amber-bar > span { background:linear-gradient(90deg,#c58c42,var(--amber)); }
+    .window-card { position:relative; overflow:hidden; }
+    .window-card:after { content:""; position:absolute; width:160px; height:160px; border-radius:50%; left:-65px; top:-90px; background:rgba(79,209,197,.06); pointer-events:none; }
+    .status { display:inline-flex; align-items:center; gap:7px; padding:5px 10px; border-radius:999px; font-size:11px; font-weight:700; }
+    .status:before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 10px currentColor; }
+    .status.blocked { color:var(--red); background:rgba(255,126,136,.1); }
+    .status.free { color:var(--green); background:rgba(131,214,165,.1); }
+    .timer-digits { font-size:30px; letter-spacing:2px; direction:ltr; text-align:right; font-weight:800; font-variant-numeric:tabular-nums; margin:8px 0 0; }
+    .window-caption { display:flex; justify-content:space-between; gap:10px; color:var(--muted); font-size:10px; margin-top:6px; }
+    .quote-card { border-color:rgba(130,170,255,.17); background:linear-gradient(145deg,rgba(30,48,78,.75),rgba(17,26,45,.95)); }
+    .quote-mark { color:var(--blue); font-size:25px; line-height:1; }
+    .quote-text { font-size:15px; line-height:2; margin:4px 0 8px; font-weight:700; }
+    .quote-source { color:var(--muted); font-size:10px; }
+    .action-row { display:grid; grid-template-columns:1.2fr .8fr; gap:9px; margin-top:13px; }
+    .btn { border:1px solid transparent; border-radius:14px; padding:11px 13px; color:var(--text); background:var(--surface-3); font-weight:700; font-size:13px; min-height:45px; transition:transform .12s,filter .12s,border-color .12s; }
+    .btn:active { transform:scale(.985); }
+    .btn.primary { color:#08201e; background:linear-gradient(135deg,#62e0d1,#39b9ae); box-shadow:0 8px 22px rgba(45,180,167,.16); }
+    .btn.secondary { background:rgba(130,170,255,.09); border-color:rgba(130,170,255,.17); color:#c8d8ff; }
+    .btn.ghost { background:rgba(255,255,255,.035); border-color:var(--line); color:var(--muted); }
+    .btn.danger { background:rgba(255,126,136,.09); color:#ffb5bb; border-color:rgba(255,126,136,.15); }
+    .btn.small-btn { min-height:36px; padding:7px 10px; border-radius:11px; font-size:11px; }
+    .btn.full { width:100%; }
+    .tracker-line { display:flex; justify-content:space-between; gap:8px; color:var(--muted); font-size:11px; }
+    .saving-grid .card { padding:15px; }
+    .saving-grid .eyebrow { min-height:22px; }
+    .saving-grid .money { font-size:21px; }
+    .bottom-nav { position:fixed; z-index:20; bottom:0; left:0; right:0; padding:9px 10px calc(9px + env(safe-area-inset-bottom)); background:rgba(9,14,27,.94); backdrop-filter:blur(18px); border-top:1px solid var(--line); display:flex; justify-content:center; }
+    .nav-inner { width:min(100%,790px); display:grid; grid-template-columns:repeat(5,1fr); gap:3px; }
+    .nav-btn { min-width:0; border:0; color:#8795ad; background:transparent; border-radius:13px; padding:6px 2px 4px; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; }
+    .nav-btn .nav-icon { font-size:19px; line-height:1.25; }
+    .nav-btn.active { color:var(--teal); background:rgba(79,209,197,.085); font-weight:800; }
+    .list { display:grid; gap:9px; }
+    .check-row { display:flex; align-items:center; gap:10px; border:1px solid var(--line); background:rgba(255,255,255,.025); border-radius:14px; padding:11px 10px; }
+    .check-row input { accent-color:var(--teal); width:19px; height:19px; flex:none; }
+    .check-text { flex:1; font-size:12px; min-width:0; }
+    .check-text.done { color:#8394ac; text-decoration:line-through; }
+    .icon-btn { width:34px; height:34px; flex:none; border:1px solid var(--line); border-radius:10px; background:transparent; color:var(--muted); }
+    .add-row { display:flex; gap:8px; margin-top:12px; }
+    .field { width:100%; background:#0b1425; border:1px solid rgba(179,199,230,.18); border-radius:12px; color:var(--text); padding:11px 12px; min-height:44px; outline:none; }
+    .field::placeholder { color:#71819b; }
+    .field:focus { border-color:rgba(79,209,197,.65); box-shadow:0 0 0 3px rgba(79,209,197,.08); }
+    .field-label { display:block; color:#bdc9dc; font-size:11px; margin-bottom:5px; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .form-item { min-width:0; }
+    .form-item.wide { grid-column:1/-1; }
+    input[type="time"] { direction:ltr; text-align:center; }
+    input[type="number"] { direction:ltr; text-align:right; }
+    .info-note { color:var(--muted); background:rgba(130,170,255,.06); border:1px solid rgba(130,170,255,.13); padding:11px 12px; border-radius:13px; font-size:11px; line-height:1.9; }
+    .warn-note { color:#f1ce91; background:rgba(246,197,106,.07); border:1px solid rgba(246,197,106,.16); }
+    .table-wrap { width:100%; overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; min-width:460px; font-size:11px; }
+    th,td { padding:10px 8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+    th { color:var(--muted); font-weight:600; }
+    td { color:#dce6f6; }
+    .empty { color:var(--muted); text-align:center; padding:24px 12px; font-size:12px; }
+    .timer-panel { text-align:center; padding:22px 15px; }
+    .large-timer { direction:ltr; font-size:54px; font-weight:900; letter-spacing:2px; line-height:1.2; margin:10px 0; font-variant-numeric:tabular-nums; }
+    .timer-actions { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+    .breath-card { text-align:center; overflow:hidden; }
+    .breath-orb-wrap { height:190px; display:grid; place-items:center; }
+    .breath-orb { width:112px; height:112px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 35% 30%,#bbfff3,#4fd1c5 42%,#1b7c8b 100%); box-shadow:0 0 35px rgba(79,209,197,.28), inset 0 0 25px rgba(255,255,255,.3); transform:scale(.88); transition:transform 1s ease-in-out,box-shadow 1s ease; color:#0a2b31; font-weight:900; }
+    .breath-orb.inhale { transform:scale(1.2); box-shadow:0 0 55px rgba(79,209,197,.42),inset 0 0 25px rgba(255,255,255,.3); }
+    .breath-orb.hold { transform:scale(1.2); }
+    .breath-orb.exhale { transform:scale(.82); }
+    .breath-orb.pause { transform:scale(.82); }
+    .phase-label { font-size:17px; font-weight:800; }
+    .phase-hint { color:var(--muted); font-size:11px; }
+    .quick-ideas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .idea { padding:11px; border:1px solid var(--line); background:rgba(255,255,255,.025); border-radius:13px; font-size:11px; }
+    .idea b { display:block; font-size:12px; margin-bottom:3px; }
+    .modal-backdrop { position:fixed; z-index:50; inset:0; display:grid; place-items:end center; padding:14px 12px calc(14px + env(safe-area-inset-bottom)); background:rgba(0,0,0,.68); backdrop-filter:blur(7px); }
+    .modal { width:min(100%,520px); max-height:90vh; overflow:auto; background:#121e33; border:1px solid rgba(179,199,230,.2); border-radius:23px; padding:20px; box-shadow:0 25px 90px rgba(0,0,0,.55); animation:modalIn .18s ease-out; }
+    @keyframes modalIn { from {opacity:0;transform:translateY(12px)} to {opacity:1;transform:translateY(0)} }
+    .modal h3 { margin:0 0 4px; font-size:18px; }
+    .modal p { color:var(--muted); font-size:12px; margin:0 0 12px; }
+    .strategy-list { display:grid; gap:8px; margin:14px 0; }
+    .strategy { display:flex; gap:9px; align-items:flex-start; padding:9px 10px; border-radius:12px; background:rgba(255,255,255,.035); font-size:11px; }
+    .strategy span:first-child { color:var(--teal); font-weight:900; }
+    .modal-actions { display:grid; gap:8px; margin-top:14px; }
+    .toast { position:fixed; z-index:80; bottom:calc(88px + env(safe-area-inset-bottom)); left:50%; transform:translate(-50%,12px); opacity:0; pointer-events:none; padding:10px 15px; max-width:calc(100% - 30px); border:1px solid var(--line); border-radius:13px; color:var(--text); background:#1b2b43; box-shadow:var(--shadow); font-size:11px; transition:.2s; text-align:center; }
+    .toast.show { transform:translate(-50%,0); opacity:1; }
+    .storage-banner { padding:9px 12px; margin:0 0 12px; background:rgba(246,197,106,.08); border:1px solid rgba(246,197,106,.18); border-radius:12px; color:#f0d39e; font-size:10px; }
+    /* Splash */
+    .splash { position:fixed; z-index:100; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; background:radial-gradient(500px 430px at 50% 42%,rgba(42,130,143,.2),transparent 70%),#080e1b; transition:opacity .35s ease,visibility .35s ease; }
+    .splash.leaving { opacity:0; visibility:hidden; pointer-events:none; }
+    .splash-brand { font-size:23px; font-weight:900; margin-top:12px; }
+    .splash-sub { color:var(--muted); font-size:11px; margin-top:1px; }
+    .glow-orb { width:138px; height:138px; border-radius:50%; margin:0 auto 15px; background:radial-gradient(circle at 33% 30%,#d1fff6,#4fd1c5 38%,#167d8c 76%); box-shadow:0 0 65px rgba(79,209,197,.3),inset 0 0 28px rgba(255,255,255,.32); animation:calmPulse 5s ease-in-out infinite; }
+    @keyframes calmPulse { 0%,100% {transform:scale(.82);opacity:.84} 50% {transform:scale(1.08);opacity:1} }
+    .splash-instruction { color:#d2e7e7; font-size:12px; margin:0 0 10px; }
+    .splash-quote { max-width:430px; margin:18px auto 0; padding:14px 17px; border:1px solid var(--line); background:rgba(255,255,255,.03); border-radius:16px; }
+    .splash-quote p { margin:0 0 5px; font-size:13px; line-height:2; }
+    .splash-quote small { color:var(--muted); font-size:10px; }
+    .splash-progress { width:min(270px,75vw); height:5px; background:rgba(255,255,255,.1); border-radius:10px; overflow:hidden; margin:22px auto 7px; }
+    .splash-progress span { height:100%; width:0; display:block; border-radius:inherit; background:var(--teal); }
+    .splash-count { font-size:12px; color:var(--muted); direction:rtl; }
+    .splash-skip { margin-top:19px; background:transparent; border:1px solid var(--line); color:var(--muted); padding:7px 16px; border-radius:999px; font-size:11px; }
+    @media (min-width:650px) {
+      .app-shell { padding-left:22px; padding-right:22px; }
+      .modal-backdrop { place-items:center; }
+      .grid.main-grid { grid-template-columns:1.1fr .9fr; }
+      .grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width:380px) {
+      .app-shell { padding-left:12px; padding-right:12px; }
+      .card { padding:14px; }
+      .big-number { font-size:29px; }
+      .money { font-size:19px; }
+      .nav-btn { font-size:9px; }
+      .date-pill { font-size:10px; padding:5px 8px; }
+      .form-grid { gap:9px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <section class="splash" id="splash" aria-label="صفحه آغازین">
+    <div class="glow-orb" aria-hidden="true"></div>
+    <div class="splash-brand">نفس تازه</div>
+    <div class="splash-sub">هر نفس، یک انتخاب تازه</div>
+    <p class="splash-instruction">با نور نفس بکش؛ آرام و بدون عجله.</p>
+    <div class="splash-quote">
+      <p id="splash-quote-text"></p>
+      <small id="splash-quote-source"></small>
+    </div>
+    <div class="splash-progress" aria-hidden="true"><span id="splash-progress-fill"></span></div>
+    <div class="splash-count" id="splash-countdown">۱۰ ثانیه</div>
+    <button class="splash-skip" id="splash-skip" type="button">رد کردن</button>
+  </section>
+
+  <div class="app-shell hidden" id="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">◉</div>
+        <div><h1>نفس تازه</h1><p>قدم‌های کوچک، تغییر ماندگار</p></div>
+      </div>
+      <div class="date-pill" id="today-date"></div>
+    </header>
+    <div class="storage-banner hidden" id="storage-banner" role="status"></div>
+    <main id="main-content" aria-live="polite"></main>
+  </div>
+
+  <nav class="bottom-nav hidden" id="bottom-nav" aria-label="ناوبری اصلی">
+    <div class="nav-inner" id="nav-inner"></div>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const STORAGE_KEY = 'nafas-taze:v1';
+    const APP_VERSION = 1;
+    const DEFAULT_SETTINGS = Object.freeze({
+      blockedStart: '21:00',
+      blockedEnd: '12:00',
+      dailyLimit: 10,
+      baselineCount: 20,
+      pricePerCigarette: 10000
+    });
+
+    // نقل‌قول‌های قرآنی و نهج‌البلاغه با ارجاع؛ نقل‌های بازار به‌صورت ترجمه/برداشت کوتاه آمده‌اند.
+    const DAILY_QUOTES = [
+      { text: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا', source: 'قرآن کریم · سوره شرح، آیه ۵' },
+      { text: 'وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَىٰ', source: 'قرآن کریم · سوره نجم، آیه ۳۹' },
+      { text: 'إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنْفُسِهِمْ', source: 'قرآن کریم · سوره رعد، آیه ۱۱' },
+      { text: 'وَلَا تَيْأَسُوا مِنْ رَوْحِ اللَّهِ', source: 'قرآن کریم · سوره یوسف، آیه ۸۷' },
+      { text: 'قِيمَةُ كُلِّ امْرِئٍ مَا يُحْسِنُهُ', source: 'نهج‌البلاغه · حکمت ۸۱ (شماره‌گذاری در نسخه‌ها متفاوت است)' },
+      { text: 'پول در بازار از افراد بی‌صبر به افراد صبور منتقل می‌شود.', source: 'وارن بافت · ترجمه آزاد یک نقل‌قول مشهور' },
+      { text: 'ثباتی که دنبالش هستی در ذهن توست، نه در بازار.', source: 'مارک داگلاس · برداشت از آموزه‌های کتاب Trading in the Zone' },
+      { text: 'درد + بازاندیشی = پیشرفت.', source: 'ری دالیو · ترجمه اصل مشهور در کتاب Principles' },
+      { text: 'بخش بزرگی از موفقیت، در صبر کردن و بی‌عملیِ سنجیده است.', source: 'چارلی مانگر · برداشت آزاد از دیدگاه‌های سرمایه‌گذاری او' },
+      { text: 'پول بزرگ را بیشتر از فکر کردن، با صبر کردن به دست می‌آورند.', source: 'جسی لیورمور · ترجمه آزاد از آموزه‌های معاملاتی او' },
+      { text: 'قدم درستِ امروز، از تصمیم بزرگِ به‌تعویق‌افتاده ارزشمندتر است.', source: 'پیام تأمل روزانه · متن تألیفی' },
+      { text: 'لازم نیست برای همیشه مقاومت کنی؛ فقط انتخاب بعدی را آگاهانه انجام بده.', source: 'پیام تأمل روزانه · متن تألیفی' }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      { id: 'medication', text: 'وارنیکلین را پس از غذا و طبق نسخه و زمان‌بندی پزشک مصرف کردم' },
+      { id: 'water', text: 'آب کافی نوشیدم و بعد از غذا آب نوشیدم' },
+      { id: 'remove', text: 'فندک، پاکت و محرک‌های سیگار را از دسترس دور کردم' },
+      { id: 'timer', text: 'هنگام وسوسه، تایمر ۳ دقیقه‌ای را شروع کردم' }
+    ];
+
+    const TABS = [
+      { id: 'today', label: 'امروز', icon: '⌂' },
+      { id: 'checklist', label: 'چک‌لیست', icon: '✓' },
+      { id: 'craving', label: 'وسوسه', icon: '◉' },
+      { id: 'report', label: 'گزارش', icon: '▤' },
+      { id: 'settings', label: 'تنظیمات', icon: '⚙' }
+    ];
+
+    const faDigits = '۰۱۲۳۴۵۶۷۸۹';
+    const numberFormat = new Intl.NumberFormat('fa-IR');
+    const dateFormat = new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' });
+    const dateShortFormat = new Intl.DateTimeFormat('fa-IR', { year: '2-digit', month: '2-digit', day: '2-digit' });
+
+    let storageWarning = '';
+    let state = loadState();
+    let activeTab = 'today';
+    let activeModal = null;
+    let toastTimer = null;
+    let splashInterval = null;
+    let deferredInstallPrompt = null;
+
+    function digits(value) {
+      return String(value).replace(/\d/g, d => faDigits[Number(d)]);
+    }
+    function toEnglishDigits(value) {
+      return String(value).replace(/[۰-۹]/g, d => String(faDigits.indexOf(d))).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+    }
+    function parseNumber(value) {
+      const normalized = toEnglishDigits(value).replace(/[٬,\s]/g, '');
+      return normalized === '' ? NaN : Number(normalized);
+    }
+    function formatNumber(value) { return numberFormat.format(Math.round(Number(value) || 0)); }
+    function formatMoney(value) { return `${formatNumber(value)} تومان`; }
+    function dateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+    function localDateFromKey(key) {
+      const parts = String(key).split('-').map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+    }
+    function formatDate(key, short = false) {
+      const date = localDateFromKey(key);
+      return (short ? dateShortFormat : dateFormat).format(date);
+    }
+    function positiveModulo(n, m) { return ((n % m) + m) % m; }
+    function getDailyQuote(date = new Date()) {
+      const utcDay = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+      return DAILY_QUOTES[positiveModulo(utcDay, DAILY_QUOTES.length)];
+    }
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
+    }
+    function makeDailyRecord(date, previousCount, settings, source) {
+      return {
+        date,
+        count: 0,
+        previousCount: Math.max(0, Math.floor(previousCount)),
+        previousSource: source || 'baseline',
+        pricePerCigarette: Math.max(0, Number(settings.pricePerCigarette) || 0),
+        dailyLimit: Math.max(0, Math.floor(Number(settings.dailyLimit) || 0)),
+        baselineCount: Math.max(0, Math.floor(Number(settings.baselineCount) || 0)),
+        locked: false,
+        savings: null,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+    }
+    function defaultState() {
+      const date = dateKey(new Date());
+      const settings = { ...DEFAULT_SETTINGS };
+      return {
+        version: APP_VERSION,
+        settings,
+        currentDate: date,
+        days: { [date]: makeDailyRecord(date, settings.baselineCount, settings, 'baseline') },
+        checklist: DEFAULT_CHECKLIST.map(item => ({ ...item })),
+        checklistDone: {},
+        cravingTimer: { durationMs: 0, endAt: 0, completedAt: 0 }
+      };
+    }
+    function sanitizeRecord(date, raw, settings) {
+      if (!raw || typeof raw !== 'object') return makeDailyRecord(date, settings.baselineCount, settings, 'baseline');
+      const count = Number.isFinite(Number(raw.count)) ? Math.max(0, Math.floor(Number(raw.count))) : 0;
+      const previousCount = Number.isFinite(Number(raw.previousCount)) ? Math.max(0, Math.floor(Number(raw.previousCount))) : settings.baselineCount;
+      return {
+        date,
+        count,
+        previousCount,
+        previousSource: raw.previousSource === 'previous' ? 'previous' : 'baseline',
+        pricePerCigarette: Number.isFinite(Number(raw.pricePerCigarette)) ? Math.max(0, Number(raw.pricePerCigarette)) : settings.pricePerCigarette,
+        dailyLimit: Number.isFinite(Number(raw.dailyLimit)) ? Math.max(0, Math.floor(Number(raw.dailyLimit))) : settings.dailyLimit,
+        baselineCount: Number.isFinite(Number(raw.baselineCount)) ? Math.max(0, Math.floor(Number(raw.baselineCount))) : settings.baselineCount,
+        locked: Boolean(raw.locked),
+        savings: raw.locked && Number.isFinite(Number(raw.savings)) ? Math.max(0, Number(raw.savings)) : null,
+        createdAt: Number(raw.createdAt) || Date.now(),
+        updatedAt: Number(raw.updatedAt) || Date.now(),
+        closedAt: Number(raw.closedAt) || null
+      };
+    }
+    function normalizeState(raw) {
+      if (!raw || typeof raw !== 'object' || raw.version !== APP_VERSION) return defaultState();
+      const settings = { ...DEFAULT_SETTINGS, ...(raw.settings && typeof raw.settings === 'object' ? raw.settings : {}) };
+      settings.blockedStart = /^\d{2}:\d{2}$/.test(settings.blockedStart) ? settings.blockedStart : DEFAULT_SETTINGS.blockedStart;
+      settings.blockedEnd = /^\d{2}:\d{2}$/.test(settings.blockedEnd) ? settings.blockedEnd : DEFAULT_SETTINGS.blockedEnd;
+      settings.dailyLimit = Number.isFinite(Number(settings.dailyLimit)) ? Math.max(0, Math.min(500, Math.floor(Number(settings.dailyLimit)))) : DEFAULT_SETTINGS.dailyLimit;
+      settings.baselineCount = Number.isFinite(Number(settings.baselineCount)) ? Math.max(0, Math.min(500, Math.floor(Number(settings.baselineCount)))) : DEFAULT_SETTINGS.baselineCount;
+      settings.pricePerCigarette = Number.isFinite(Number(settings.pricePerCigarette)) ? Math.max(0, Number(settings.pricePerCigarette)) : DEFAULT_SETTINGS.pricePerCigarette;
+      const days = {};
+      if (raw.days && typeof raw.days === 'object') {
+        Object.keys(raw.days).forEach(key => {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(key)) days[key] = sanitizeRecord(key, raw.days[key], settings);
+        });
+      }
+      const today = dateKey(new Date());
+      let currentDate = /^\d{4}-\d{2}-\d{2}$/.test(raw.currentDate || '') ? raw.currentDate : today;
+      if (!days[currentDate]) days[currentDate] = makeDailyRecord(currentDate, settings.baselineCount, settings, 'baseline');
+      const checklist = Array.isArray(raw.checklist) ? raw.checklist.filter(x => x && typeof x.text === 'string').slice(0, 100).map((x, i) => ({ id: String(x.id || `item-${i}`), text: x.text.slice(0, 140) })) : DEFAULT_CHECKLIST.map(x => ({ ...x }));
+      const checklistDone = raw.checklistDone && typeof raw.checklistDone === 'object' ? raw.checklistDone : {};
+      const timer = raw.cravingTimer && typeof raw.cravingTimer === 'object' ? raw.cravingTimer : {};
+      return {
+        version: APP_VERSION, settings, currentDate, days, checklist, checklistDone,
+        cravingTimer: {
+          durationMs: Math.max(0, Number(timer.durationMs) || 0),
+          endAt: Math.max(0, Number(timer.endAt) || 0),
+          completedAt: Math.max(0, Number(timer.completedAt) || 0)
+        }
+      };
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        try { return normalizeState(JSON.parse(raw)); }
+        catch (error) {
+          storageWarning = 'داده‌های ذخیره‌شده قابل خواندن نبودند؛ نسخه تازه بارگذاری شد. پیش از پاک‌سازی حافظه، در صورت نیاز از داده‌های قبلی نسخه پشتیبان بگیر.';
+          return defaultState();
+        }
+      } catch (error) {
+        storageWarning = 'ذخیره‌سازی محلی در این مرورگر در دسترس نیست؛ ممکن است تغییرات پس از بستن صفحه باقی نمانند.';
+        return defaultState();
+      }
+    }
+    function saveState() {
+      try {
+        state.version = APP_VERSION;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        storageWarning = '';
+        return true;
+      } catch (error) {
+        storageWarning = 'ذخیره‌سازی انجام نشد. فضای مرورگر یا مجوز ذخیره‌سازی را بررسی کن.';
+        renderStorageBanner();
+        return false;
+      }
+    }
+    function currentRecord() { return state.days[state.currentDate]; }
+    function calculateSavings(record) {
+      if (!record) return 0;
+      return Math.max(0, (record.previousCount - record.count) * record.pricePerCigarette);
+    }
+    function allLockedRecords() {
+      return Object.values(state.days).filter(record => record && record.locked).sort((a,b) => a.date.localeCompare(b.date));
+    }
+    function totalSavings() {
+      return allLockedRecords().reduce((sum, record) => sum + (Number(record.savings) || 0), 0) + calculateSavings(currentRecord());
+    }
+    function rolloverIfNeeded() {
+      const today = dateKey(new Date());
+      if (state.currentDate !== today) {
+        const previous = state.days[state.currentDate];
+        if (previous && !previous.locked) {
+          previous.savings = calculateSavings(previous);
+          previous.locked = true;
+          previous.closedAt = Date.now();
+        }
+        const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+        const hasYesterdayRecord = Boolean(previous && state.currentDate === dateKey(yesterday));
+        const previousCount = hasYesterdayRecord ? previous.count : state.settings.baselineCount;
+        state.days[today] = makeDailyRecord(today, previousCount, state.settings, hasYesterdayRecord ? 'previous' : 'baseline');
+        state.currentDate = today;
+        state.cravingTimer = { durationMs: 0, endAt: 0, completedAt: 0 };
+        // وضعیت تیک‌های قدیمی برای سبک ماندن داده‌ها تا ۶۰ روز نگه داشته می‌شود.
+        const keepAfter = new Date(); keepAfter.setDate(keepAfter.getDate() - 60);
+        const cutoff = dateKey(keepAfter);
+        Object.keys(state.checklistDone || {}).forEach(key => { if (key < cutoff) delete state.checklistDone[key]; });
+        saveState();
+      }
+      if (!state.days[today]) {
+        const latest = Object.values(state.days).filter(x => x && x.date < today).sort((a,b) => b.date.localeCompare(a.date))[0];
+        state.days[today] = makeDailyRecord(today, latest ? latest.count : state.settings.baselineCount, state.settings, latest ? 'previous' : 'baseline');
+        state.currentDate = today;
+        saveState();
+      }
+    }
+
+    function minutesOf(time) {
+      const [h,m] = time.split(':').map(Number);
+      return h * 60 + m;
+    }
+    function atLocalMinutes(baseDate, minute, dayOffset = 0) {
+      const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate(), 0, 0, 0, 0);
+      d.setDate(d.getDate() + dayOffset);
+      d.setHours(Math.floor(minute / 60), minute % 60, 0, 0);
+      return d;
+    }
+    function getWindowInfo(now = new Date()) {
+      const start = minutesOf(state.settings.blockedStart);
+      const end = minutesOf(state.settings.blockedEnd);
+      const currentMinute = now.getHours() * 60 + now.getMinutes();
+      const overnight = start > end;
+      const blocked = overnight ? (currentMinute >= start || currentMinute < end) : (currentMinute >= start && currentMinute < end);
+      let segmentStart, segmentEnd;
+      if (overnight && blocked) {
+        if (currentMinute >= start) {
+          segmentStart = atLocalMinutes(now, start, 0);
+          segmentEnd = atLocalMinutes(now, end, 1);
+        } else {
+          segmentStart = atLocalMinutes(now, start, -1);
+          segmentEnd = atLocalMinutes(now, end, 0);
+        }
+      } else if (overnight) {
+        segmentStart = atLocalMinutes(now, end, 0);
+        segmentEnd = atLocalMinutes(now, start, 0);
+      } else if (blocked) {
+        segmentStart = atLocalMinutes(now, start, 0);
+        segmentEnd = atLocalMinutes(now, end, 0);
+      } else if (currentMinute < start) {
+        segmentStart = atLocalMinutes(now, end, -1);
+        segmentEnd = atLocalMinutes(now, start, 0);
+      } else {
+        segmentStart = atLocalMinutes(now, end, 0);
+        segmentEnd = atLocalMinutes(now, start, 1);
+      }
+      const total = Math.max(1, segmentEnd.getTime() - segmentStart.getTime());
+      const elapsed = Math.max(0, Math.min(total, now.getTime() - segmentStart.getTime()));
+      return { blocked, segmentStart, segmentEnd, remainingMs: Math.max(0, segmentEnd.getTime() - now.getTime()), progress: Math.max(0, Math.min(100, elapsed / total * 100)) };
+    }
+    function formatHHMMSS(ms) {
+      const sec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return digits([h,m,s].map(n => String(n).padStart(2,'0')).join(':'));
+    }
+    function formatMMSS(ms) {
+      const sec = Math.max(0, Math.ceil(ms / 1000));
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return digits(`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`);
+    }
+    function formatTime(date) {
+      return new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit' }).format(date);
+    }
+
+    function showToast(message) {
+      const node = document.getElementById('toast');
+      node.textContent = message;
+      node.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => node.classList.remove('show'), 2600);
+    }
+    function renderStorageBanner() {
+      const banner = document.getElementById('storage-banner');
+      if (!banner) return;
+      banner.textContent = storageWarning;
+      banner.classList.toggle('hidden', !storageWarning);
+    }
+    function getChecklistDone() { return state.checklistDone[state.currentDate] || (state.checklistDone[state.currentDate] = {}); }
+
+    function pageHeading(title, subtitle) {
+      return `<div class="page-heading"><h2>${title}</h2><p>${subtitle}</p></div>`;
+    }
+    function renderToday() {
+      const record = currentRecord();
+      const info = getWindowInfo();
+      const savings = calculateSavings(record);
+      const quote = getDailyQuote();
+      const baseline = Math.max(0, record.baselineCount);
+      const target = Math.max(0, record.dailyLimit);
+      const plannedReduction = Math.max(0, baseline - target);
+      const reductionPercent = baseline > 0 ? Math.min(100, plannedReduction / baseline * 100) : 0;
+      const usagePercent = target > 0 ? Math.min(100, record.count / target * 100) : (record.count > 0 ? 100 : 0);
+      const statusText = info.blocked ? 'پنجره ممنوع' : 'تایم آزاد';
+      const starts = formatTime(info.segmentStart), ends = formatTime(info.segmentEnd);
+      return `${pageHeading('امروز', 'وضعیت امروزت را ببین و فقط روی انتخاب بعدی تمرکز کن.')}
+        <div class="grid main-grid">
+          <section class="card window-card">
+            <div class="row">
+              <div><p class="eyebrow">وضعیت پنجره زمانی</p><span id="window-status" class="status ${info.blocked ? 'blocked' : 'free'}">${statusText}</span></div>
+              <span class="muted small">${escapeHTML(state.settings.blockedStart)} ← ${escapeHTML(state.settings.blockedEnd)}</span>
+            </div>
+            <div class="timer-digits" id="window-countdown">${formatHHMMSS(info.remainingMs)}</div>
+            <div class="window-caption"><span>پایان بازه فعلی</span><strong id="window-end-label">${ends}</strong></div>
+            <div class="progress ${info.blocked ? 'amber-bar' : ''}"><span id="window-progress" style="width:${info.progress.toFixed(2)}%"></span></div>
+            <div class="window-caption"><span id="window-start-label">${starts}</span><span id="window-progress-label">${digits(Math.round(info.progress))}٪ سپری‌شده</span></div>
+          </section>
+          <section class="card">
+            <p class="eyebrow">تعداد سیگار امروز</p>
+            <div class="row" style="align-items:flex-end">
+              <div class="big-number" id="today-count">${formatNumber(record.count)}</div>
+              <div class="muted small">از سقف ${formatNumber(target)} نخ</div>
+            </div>
+            <div class="progress"><span id="usage-progress" style="width:${usagePercent}%"></span></div>
+            <div class="action-row">
+              <button class="btn primary" data-action="register">＋ ثبت یک نخ</button>
+              <button class="btn ghost" data-action="decrement">کاهش (۱−)</button>
+            </div>
+            <button class="btn secondary full" style="margin-top:9px" data-action="craving-help">وسوسه شدم؛ کمک فوری</button>
+          </section>
+        </div>
+        <div class="spacer"></div>
+        <section class="card quote-card">
+          <div class="row"><p class="eyebrow">پیام امروز</p><span class="quote-mark">“</span></div>
+          <p class="quote-text">${escapeHTML(quote.text)}</p>
+          <div class="quote-source">${escapeHTML(quote.source)}</div>
+        </section>
+        <div class="spacer"></div>
+        <section class="card">
+          <div class="row"><h3>ردیاب کاهش تدریجی</h3><span class="teal small">خط مبنا: ${formatNumber(baseline)} نخ</span></div>
+          <div class="tracker-line"><span>کاهش سقف هدف نسبت به خط مبنا</span><strong class="teal">${formatNumber(plannedReduction)} نخ · ${digits(Math.round(reductionPercent))}٪</strong></div>
+          <div class="progress"><span style="width:${reductionPercent}%"></span></div>
+          <div class="tracker-line" style="margin-top:12px"><span>مصرف امروز</span><strong>${formatNumber(record.count)} از ${formatNumber(target)} نخ</strong></div>
+          <div class="progress amber-bar"><span id="usage-progress-secondary" style="width:${usagePercent}%"></span></div>
+          <p class="muted tiny" style="margin:10px 0 0">سقف روزانه را در تنظیمات متناسب با روند واقعی و برنامه‌ات کاهش بده؛ برنامه آن را خودکار تغییر نمی‌دهد.</p>
+        </section>
+        <div class="spacer"></div>
+        <div class="grid two saving-grid">
+          <section class="card"><p class="eyebrow">پس‌انداز امروز</p><div class="money green" id="today-savings">${formatMoney(savings)}</div><p class="muted tiny">(${formatNumber(record.previousCount)} − ${formatNumber(record.count)}) × ${formatMoney(record.pricePerCigarette)}</p></section>
+          <section class="card"><p class="eyebrow">پس‌انداز کل انباشته</p><div class="money teal" id="total-savings">${formatMoney(totalSavings())}</div><p class="muted tiny">روزهای قفل‌شده + امروز</p></section>
+        </div>
+        <p class="muted tiny" style="text-align:center;margin:14px 8px 0">یک لغزش، تمام مسیر را پاک نمی‌کند. ثبت صادقانه، بخشی از پیشرفت است.</p>`;
+    }
+
+    function renderChecklist() {
+      const done = getChecklistDone();
+      const doneCount = state.checklist.filter(item => done[item.id]).length;
+      const items = state.checklist.map(item => {
+        const checked = Boolean(done[item.id]);
+        return `<div class="check-row">
+          <input type="checkbox" id="check-${escapeHTML(item.id)}" data-check-id="${escapeHTML(item.id)}" ${checked ? 'checked' : ''} aria-label="${escapeHTML(item.text)}">
+          <label class="check-text ${checked ? 'done' : ''}" for="check-${escapeHTML(item.id)}">${escapeHTML(item.text)}</label>
+          <button class="icon-btn" type="button" data-action="delete-check" data-id="${escapeHTML(item.id)}" aria-label="حذف مورد">×</button>
+        </div>`;
+      }).join('');
+      return `${pageHeading('چک‌لیست روزانه', 'کارهای کوچک را ثبت کن؛ کامل بودن اجباری نیست.')}
+        <section class="card">
+          <div class="row"><h3>پیشرفت امروز</h3><strong class="teal">${formatNumber(doneCount)} از ${formatNumber(state.checklist.length)}</strong></div>
+          <div class="progress"><span style="width:${state.checklist.length ? doneCount / state.checklist.length * 100 : 0}%"></span></div>
+        </section>
+        <div class="spacer"></div>
+        <section class="card"><div class="list">${items || '<div class="empty">هنوز موردی ثبت نشده است.</div>'}</div>
+          <form class="add-row" data-form="add-checklist">
+            <input class="field" name="item" type="text" maxlength="140" placeholder="یک کار کوچک اضافه کن…" aria-label="عنوان مورد جدید" required>
+            <button class="btn primary" type="submit">افزودن</button>
+          </form>
+        </section>
+        <div class="spacer"></div>
+        <div class="info-note">یادآوری دارویی: وارنیکلین را فقط مطابق نسخه و دستور پزشک مصرف کن. این چک‌لیست جایگزین برنامه درمانی یا توصیه پزشک نیست.</div>`;
+    }
+
+    function renderCraving() {
+      const timer = state.cravingTimer;
+      const remaining = timer.endAt ? Math.max(0, timer.endAt - Date.now()) : 0;
+      const isRunning = Boolean(timer.endAt && remaining > 0);
+      const isDone = Boolean(timer.completedAt && !timer.endAt);
+      const progress = timer.durationMs ? (isRunning ? (1 - remaining / timer.durationMs) * 100 : isDone ? 100 : 0) : 0;
+      return `${pageHeading('مدیریت وسوسه', 'وسوسه موجی گذراست؛ چند دقیقه به خودت فرصت بده.')}
+        <section class="card timer-panel">
+          <p class="eyebrow">تایمر مکث و تغییر موقعیت</p>
+          <div class="large-timer" id="craving-timer">${isRunning ? formatMMSS(remaining) : isDone ? '۰۰:۰۰' : '۰۳:۰۰'}</div>
+          <p class="muted small" id="craving-status">${isRunning ? 'فقط تا پایان این چند دقیقه تصمیم را عقب بینداز.' : isDone ? 'زمان تمام شد؛ شدت وسوسه را دوباره بررسی کن.' : 'یکی از زمان‌ها را انتخاب کن و شروع کن.'}</p>
+          <div class="progress"><span id="craving-progress" style="width:${progress}%"></span></div>
+          <div class="timer-actions" style="margin-top:15px">
+            <button class="btn primary" data-action="timer-start" data-minutes="3">شروع ۳ دقیقه</button>
+            <button class="btn secondary" data-action="timer-start" data-minutes="5">شروع ۵ دقیقه</button>
+            <button class="btn ghost" data-action="timer-reset">بازنشانی</button>
+          </div>
+        </section>
+        <div class="spacer"></div>
+        <section class="card breath-card">
+          <p class="eyebrow">تنفس جعبه‌ای · ۴–۴–۴–۴</p>
+          <div class="breath-orb-wrap"><div class="breath-orb inhale" id="breath-orb"><span id="breath-count">۴</span></div></div>
+          <div class="phase-label" id="breath-phase">دم</div>
+          <div class="phase-hint">۴ ثانیه دم · ۴ ثانیه حبس · ۴ ثانیه بازدم · ۴ ثانیه مکث</div>
+          <p class="muted tiny" style="margin:11px 0 0">اگر حبس نفس برایت ناراحت‌کننده است، به‌آرامی و بدون فشار نفس بکش یا تمرین را متوقف کن.</p>
+        </section>
+        <div class="spacer"></div>
+        <section class="card">
+          <h3>جایگزین سریع هنگام درس خواندن یا خستگی</h3>
+          <div class="quick-ideas">
+            <div class="idea"><b>۱ دقیقه حرکت</b>بلند شو، چند قدم راه برو یا شانه‌ها را بکش.</div>
+            <div class="idea"><b>آب خنک</b>یک لیوان آب بنوش و چند نفس آرام بکش.</div>
+            <div class="idea"><b>تغییر محیط</b>از محل همیشگی سیگار کشیدن فاصله بگیر.</div>
+            <div class="idea"><b>مشغول‌کردن دست</b>خودکار، توپ نرم یا آدامس بدون قند را امتحان کن.</div>
+          </div>
+          <button class="btn secondary full" style="margin-top:12px" data-action="craving-help">نمایش دوباره راهکارهای فوری</button>
+        </section>`;
+    }
+
+    function renderReport() {
+      const locked = allLockedRecords().slice().reverse();
+      const current = currentRecord();
+      const total = totalSavings();
+      const registeredDays = locked.length + 1;
+      const rows = locked.map(record => `<tr>
+        <td>${escapeHTML(formatDate(record.date, true))}</td>
+        <td>${formatNumber(record.previousCount)}</td>
+        <td>${formatNumber(record.count)}</td>
+        <td>${formatMoney(record.savings || 0)}</td>
+        <td><span class="teal">قفل‌شده</span></td>
+      </tr>`).join('');
+      return `${pageHeading('گزارش پیشرفت', 'اعداد برای دیدن روند هستند، نه قضاوت کردن خودت.')}
+        <div class="grid two">
+          <section class="card"><p class="eyebrow">پس‌انداز کل</p><div class="money teal">${formatMoney(total)}</div><p class="muted tiny">شامل پس‌انداز زنده امروز</p></section>
+          <section class="card"><p class="eyebrow">روزهای ثبت‌شده</p><div class="big-number">${formatNumber(registeredDays)}</div><p class="muted tiny">${formatNumber(locked.length)} روز قفل‌شده + امروز</p></section>
+        </div>
+        <div class="spacer"></div>
+        <section class="card">
+          <div class="row"><h3>امروز · هنوز قابل تغییر</h3><span class="status free">فعال</span></div>
+          <div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>مصرف قبلی</th><th>مصرف امروز</th><th>پس‌انداز زنده</th></tr></thead><tbody><tr><td>${escapeHTML(formatDate(current.date,true))}</td><td>${formatNumber(current.previousCount)}</td><td>${formatNumber(current.count)}</td><td class="green">${formatMoney(calculateSavings(current))}</td></tr></tbody></table></div>
+        </section>
+        <div class="spacer"></div>
+        <section class="card">
+          <h3>تاریخچه روزهای گذشته</h3>
+          ${locked.length ? `<div class="table-wrap"><table><thead><tr><th>تاریخ</th><th>مصرف قبلی</th><th>مصرف روز</th><th>پس‌انداز نهایی</th><th>وضعیت</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<div class="empty">هنوز روزی بسته نشده است. تاریخچه پس از تغییر روز ثبت می‌شود.</div>'}
+        </section>
+        <p class="muted tiny" style="margin:12px 4px">پس‌انداز هر روز پس از عبور از نیمه‌شب و باز شدن برنامه در تاریخ جدید قفل می‌شود. در روزهایی که برنامه باز نشده، داده‌ای به‌صورت فرضی ساخته نمی‌شود.</p>`;
+    }
+
+    function renderSettings() {
+      const s = state.settings;
+      return `${pageHeading('تنظیمات', 'مقادیر را مطابق برنامه شخصی خودت تنظیم کن.')}
+        <form class="card" data-form="settings" novalidate>
+          <h3>پنجره بدون سیگار</h3>
+          <div class="form-grid">
+            <div class="form-item"><label class="field-label" for="blocked-start">شروع زمان ممنوع</label><input class="field" id="blocked-start" name="blockedStart" type="time" value="${escapeHTML(s.blockedStart)}" required></div>
+            <div class="form-item"><label class="field-label" for="blocked-end">پایان زمان ممنوع</label><input class="field" id="blocked-end" name="blockedEnd" type="time" value="${escapeHTML(s.blockedEnd)}" required></div>
+            <div class="form-item wide"><div class="info-note">مثال پیش‌فرض: از ۲۱:۰۰ تا ۱۲:۰۰ روز بعد ممنوع است. اگر ساعت شروع از ساعت پایان بزرگ‌تر باشد، بازه از نیمه‌شب عبور می‌کند.</div></div>
+          </div>
+          <div class="spacer"></div><h3>هدف کاهش مصرف</h3>
+          <div class="form-grid">
+            <div class="form-item"><label class="field-label" for="daily-limit">سقف مجاز روزانه (نخ)</label><input class="field" id="daily-limit" name="dailyLimit" type="number" min="0" max="500" step="1" value="${s.dailyLimit}" required></div>
+            <div class="form-item"><label class="field-label" for="baseline-count">تعداد نخ قبل از ترک</label><input class="field" id="baseline-count" name="baselineCount" type="number" min="0" max="500" step="1" value="${s.baselineCount}" required></div>
+            <div class="form-item wide"><label class="field-label" for="cigarette-price">هزینه هر نخ (تومان)</label><input class="field" id="cigarette-price" name="pricePerCigarette" type="number" min="0" step="100" value="${s.pricePerCigarette}" required></div>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn primary full" type="submit">ذخیره تنظیمات</button>
+        </form>
+        <div class="spacer"></div>
+        <section class="card">
+          <h3>درباره ذخیره‌سازی و نصب</h3>
+          <button class="btn secondary full" id="install-app" type="button" data-action="install" style="margin:4px 0 10px">افزودن به صفحه اصلی / نصب</button>
+          <p class="muted small">اطلاعات در حافظه محلی همین مرورگر (localStorage) نگهداری می‌شود؛ به حساب کاربری یا سرور ارسال نمی‌شود و بین دستگاه‌ها همگام‌سازی خودکار ندارد.</p>
+          <p class="muted small">برای نصب میان‌بُر، صفحه را روی HTTPS باز کن و از منوی مرورگر «افزودن به صفحه اصلی» را بزن. در بعضی مرورگرها دکمه نصب بالای صفحه فعال می‌شود.</p>
+          <div class="info-note warn-note">محدودیت نسخه تک‌فایلی: برای PWA آفلاینِ کامل و کش پایدار، GitHub Pages به فایل جداگانه Service Worker نیاز دارد. این نسخه هیچ فایل خارجی یا کتابخانه اینترنتی ندارد، اما بدون Service Worker ممکن است پس از بسته‌شدن مرورگر، بارگذاری مجدد صفحه به اینترنت نیاز داشته باشد.</div>
+        </section>
+        <div class="spacer"></div>
+        <section class="card">
+          <h3>بازنشانی اطلاعات</h3>
+          <p class="muted small">با این کار شمارش امروز، تاریخچه، چک‌لیست‌ها و تنظیمات به مقادیر اولیه برمی‌گردند.</p>
+          <button class="btn danger full" data-action="clear-data">پاک کردن همه داده‌ها</button>
+        </section>
+        <div class="spacer"></div>
+        <div class="info-note">یادآوری سلامت: نفس تازه ابزار پیگیری و حمایت رفتاری است، نه ابزار تشخیص یا درمان. وارنیکلین را فقط طبق نسخه مصرف کن؛ دوز یا زمان مصرف را خودسرانه تغییر نده. عوارض جدید، تغییرات خلق‌وخو یا علائم نگران‌کننده را با پزشک یا داروساز مطرح کن.</div>`;
+    }
+
+    function renderNav() {
+      return TABS.map(tab => `<button class="nav-btn ${activeTab === tab.id ? 'active' : ''}" type="button" data-tab="${tab.id}" aria-current="${activeTab === tab.id ? 'page' : 'false'}"><span class="nav-icon" aria-hidden="true">${tab.icon}</span><span>${tab.label}</span></button>`).join('');
+    }
+    function renderApp() {
+      rolloverIfNeeded();
+      document.getElementById('today-date').textContent = formatDate(state.currentDate);
+      const pages = { today: renderToday, checklist: renderChecklist, craving: renderCraving, report: renderReport, settings: renderSettings };
+      document.getElementById('main-content').innerHTML = (pages[activeTab] || renderToday)();
+      document.getElementById('nav-inner').innerHTML = renderNav();
+      renderStorageBanner();
+      renderModal();
+      updateLiveBits();
+    }
+
+    function openModal(type) { activeModal = type; renderModal(); }
+    function closeModal() { activeModal = null; renderModal(); }
+    function renderModal() {
+      const root = document.getElementById('modal-root');
+      if (!activeModal) { root.innerHTML = ''; return; }
+      if (activeModal === 'clear') {
+        root.innerHTML = `<div class="modal-backdrop" data-action="backdrop-close"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><h3 id="modal-title">پاک کردن همه اطلاعات؟</h3><p>این عملیات تاریخچه و شمارش‌ها را حذف می‌کند و بازگردانی آن از داخل برنامه ممکن نیست.</p><div class="modal-actions"><button class="btn danger full" data-action="confirm-clear">بله، همه داده‌ها پاک شود</button><button class="btn ghost full" data-action="modal-close">انصراف</button></div></section></div>`;
+        return;
+      }
+      const blocked = activeModal === 'blocked';
+      const limit = activeModal === 'limit';
+      const title = blocked ? 'الان در پنجره ممنوع هستی' : limit ? 'به سقف امروز رسیده‌ای' : 'وسوسه را سه دقیقه عقب بینداز';
+      const intro = blocked ? 'قرار نیست با این میل بجنگی؛ فقط تصمیم را کمی عقب بینداز و از موقعیت فاصله بگیر.' : limit ? 'سهمیه امروز تکمیل شده است. پیش از تصمیم بعدی، این چند راهکار را امتحان کن.' : 'همین حالا یک مکث کوتاه می‌تواند زنجیره عادت را قطع کند.';
+      const forcedLabel = blocked ? 'مجبور شدم و کشیدم؛ ثبت کن' : 'مجبور شدم، ثبت کن';
+      root.innerHTML = `<div class="modal-backdrop" data-action="backdrop-close"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="row"><span class="status blocked">مکث قبل از تصمیم</span><span class="quote-mark">✦</span></div>
+        <h3 id="modal-title">${title}</h3><p>${intro}</p>
+        <div class="strategy-list">
+          <div class="strategy"><span>۱</span><span><b>سه دقیقه تأخیر:</b> به خودت قول بده فقط سه دقیقه صبر کنی.</span></div>
+          <div class="strategy"><span>۲</span><span><b>تغییر مکان:</b> از پاکت، فندک یا محل همیشگی سیگار دور شو.</span></div>
+          <div class="strategy"><span>۳</span><span><b>تنفس آرام:</b> چهار ثانیه دم، چهار ثانیه بازدم؛ بدون فشار.</span></div>
+          <div class="strategy"><span>۴</span><span><b>جایگزین فوری:</b> آب بنوش، چند قدم راه برو یا دست‌هایت را مشغول کن.</span></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn primary full" data-action="modal-timer">رفتن به تایمر ۳ دقیقه‌ای</button>
+          ${activeModal === 'quick' ? '' : `<button class="btn danger full" data-action="modal-force">${forcedLabel}</button>`}
+          <button class="btn ghost full" data-action="modal-close">بستن</button>
+        </div>
+      </section></div>`;
+    }
+
+    function updateLiveBits() {
+      const info = getWindowInfo();
+      const countdown = document.getElementById('window-countdown');
+      if (countdown) countdown.textContent = formatHHMMSS(info.remainingMs);
+      const statusNode = document.getElementById('window-status');
+      if (statusNode) { statusNode.textContent = info.blocked ? 'پنجره ممنوع' : 'تایم آزاد'; statusNode.className = `status ${info.blocked ? 'blocked' : 'free'}`; }
+      const endNode = document.getElementById('window-end-label');
+      if (endNode) endNode.textContent = formatTime(info.segmentEnd);
+      const bar = document.getElementById('window-progress');
+      if (bar) bar.style.width = `${info.progress}%`;
+      const progressLabel = document.getElementById('window-progress-label');
+      if (progressLabel) progressLabel.textContent = `${digits(Math.round(info.progress))}٪ سپری‌شده`;
+      const today = currentRecord();
+      const usage = today.dailyLimit > 0 ? Math.min(100, today.count / today.dailyLimit * 100) : today.count > 0 ? 100 : 0;
+      const countNode = document.getElementById('today-count');
+      if (countNode) countNode.textContent = formatNumber(today.count);
+      ['usage-progress','usage-progress-secondary'].forEach(id => { const node = document.getElementById(id); if (node) node.style.width = `${usage}%`; });
+      const saving = document.getElementById('today-savings');
+      if (saving) saving.textContent = formatMoney(calculateSavings(today));
+      const total = document.getElementById('total-savings');
+      if (total) total.textContent = formatMoney(totalSavings());
+
+      const timer = state.cravingTimer;
+      if (timer.endAt && timer.endAt <= Date.now()) {
+        timer.endAt = 0;
+        timer.completedAt = Date.now();
+        saveState();
+      }
+      const timerNode = document.getElementById('craving-timer');
+      if (timerNode && activeTab === 'craving') {
+        const remaining = timer.endAt ? Math.max(0, timer.endAt - Date.now()) : 0;
+        timerNode.textContent = timer.endAt ? formatMMSS(remaining) : timer.completedAt ? '۰۰:۰۰' : timer.durationMs ? formatMMSS(timer.durationMs) : '۰۳:۰۰';
+        const status = document.getElementById('craving-status');
+        if (status) status.textContent = timer.endAt ? 'فقط تا پایان این چند دقیقه تصمیم را عقب بینداز.' : timer.completedAt ? 'زمان تمام شد؛ شدت وسوسه را دوباره بررسی کن.' : 'یکی از زمان‌ها را انتخاب کن و شروع کن.';
+        const p = document.getElementById('craving-progress');
+        if (p) p.style.width = `${timer.durationMs ? timer.endAt ? (1 - remaining / timer.durationMs) * 100 : timer.completedAt ? 100 : 0 : 0}%`;
+      }
+      if (activeTab === 'craving') updateBreathingPhase();
+    }
+
+    function updateBreathingPhase() {
+      const orb = document.getElementById('breath-orb');
+      if (!orb) return;
+      const phaseIndex = Math.floor(Date.now() / 1000) % 16;
+      const phase = phaseIndex < 4 ? 'inhale' : phaseIndex < 8 ? 'hold' : phaseIndex < 12 ? 'exhale' : 'pause';
+      const labels = { inhale: 'دم', hold: 'حبس', exhale: 'بازدم', pause: 'مکث' };
+      const hints = { inhale: 'آرام هوا را به درون بکش', hold: 'بدون فشار مکث کن', exhale: 'آرام هوا را بیرون بده', pause: 'پیش از چرخه بعدی مکث کن' };
+      const count = 4 - (phaseIndex % 4);
+      orb.className = `breath-orb ${phase}`;
+      const countNode = document.getElementById('breath-count');
+      if (countNode) countNode.textContent = digits(count);
+      const phaseNode = document.getElementById('breath-phase');
+      if (phaseNode) phaseNode.textContent = `${labels[phase]} · ${hints[phase]}`;
+    }
+
+    function recordCigarette() {
+      const record = currentRecord();
+      record.count += 1;
+      record.updatedAt = Date.now();
+      saveState();
+      activeModal = null;
+      renderApp();
+      showToast('یک نخ ثبت شد؛ با خودت صادق ماندی.');
+    }
+    function startTimer(minutes) {
+      const durationMs = Math.max(1, Math.min(60, Number(minutes) || 3)) * 60000;
+      state.cravingTimer = { durationMs, endAt: Date.now() + durationMs, completedAt: 0 };
+      saveState();
+      activeModal = null;
+      activeTab = 'craving';
+      renderApp();
+      showToast(`تایمر ${formatNumber(minutes)} دقیقه‌ای شروع شد.`);
+    }
+
+    document.addEventListener('click', event => {
+      const tabButton = event.target.closest('[data-tab]');
+      if (tabButton) {
+        activeTab = tabButton.dataset.tab;
+        renderApp();
+        return;
+      }
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+      const action = button.dataset.action;
+      if (action === 'backdrop-close' && event.target === button) { closeModal(); return; }
+      if (action === 'register') {
+        const info = getWindowInfo();
+        if (info.blocked) openModal('blocked');
+        else if (currentRecord().count >= currentRecord().dailyLimit) openModal('limit');
+        else recordCigarette();
+      } else if (action === 'decrement') {
+        const record = currentRecord();
+        if (record.count > 0) { record.count -= 1; record.updatedAt = Date.now(); saveState(); renderApp(); showToast('شمارش امروز یک نخ کاهش یافت.'); }
+        else showToast('شمارش امروز از صفر کمتر نمی‌شود.');
+      } else if (action === 'craving-help') {
+        openModal('quick');
+      } else if (action === 'modal-timer') {
+        startTimer(3);
+      } else if (action === 'modal-force') {
+        recordCigarette();
+      } else if (action === 'modal-close') {
+        closeModal();
+      } else if (action === 'timer-start') {
+        startTimer(button.dataset.minutes || 3);
+      } else if (action === 'timer-reset') {
+        state.cravingTimer = { durationMs: 0, endAt: 0, completedAt: 0 };
+        saveState(); renderApp(); showToast('تایمر بازنشانی شد.');
+      } else if (action === 'delete-check') {
+        const id = button.dataset.id;
+        state.checklist = state.checklist.filter(item => item.id !== id);
+        Object.values(state.checklistDone).forEach(day => { if (day && typeof day === 'object') delete day[id]; });
+        saveState(); renderApp(); showToast('مورد چک‌لیست حذف شد.');
+      } else if (action === 'clear-data') {
+        openModal('clear');
+      } else if (action === 'confirm-clear') {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (error) { storageWarning = 'پاک‌سازی حافظه محلی با خطا روبه‌رو شد.'; }
+        state = defaultState();
+        activeModal = null; activeTab = 'today';
+        saveState(); renderApp(); showToast('اطلاعات برنامه بازنشانی شد.');
+      } else if (action === 'install') {
+        installApp();
+      }
+    });
+
+    document.addEventListener('change', event => {
+      const checkbox = event.target.closest('[data-check-id]');
+      if (!checkbox) return;
+      const done = getChecklistDone();
+      done[checkbox.dataset.checkId] = checkbox.checked;
+      saveState();
+      renderApp();
+    });
+
+    document.addEventListener('submit', event => {
+      const form = event.target;
+      if (form.matches('[data-form="add-checklist"]')) {
+        event.preventDefault();
+        const input = form.elements.item;
+        const text = String(input.value || '').trim();
+        if (!text) return;
+        state.checklist.push({ id: `custom-${Date.now()}-${Math.floor(Math.random()*10000)}`, text: text.slice(0,140) });
+        saveState(); renderApp(); showToast('مورد جدید اضافه شد.');
+      } else if (form.matches('[data-form="settings"]')) {
+        event.preventDefault();
+        const data = new FormData(form);
+        const start = String(data.get('blockedStart') || '');
+        const end = String(data.get('blockedEnd') || '');
+        const limit = parseNumber(data.get('dailyLimit'));
+        const baseline = parseNumber(data.get('baselineCount'));
+        const price = parseNumber(data.get('pricePerCigarette'));
+        if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(start) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(end)) { showToast('ساعت شروع و پایان را درست وارد کن.'); return; }
+        if (start === end) { showToast('ساعت شروع و پایان نباید یکسان باشند.'); return; }
+        if (![limit,baseline,price].every(Number.isFinite) || limit < 0 || baseline < 0 || price < 0 || limit > 500 || baseline > 500 || price > 1000000000) { showToast('مقادیر عددی باید معتبر و غیرمنفی باشند.'); return; }
+        state.settings = { blockedStart:start, blockedEnd:end, dailyLimit:Math.floor(limit), baselineCount:Math.floor(baseline), pricePerCigarette:price };
+        const record = currentRecord();
+        record.dailyLimit = state.settings.dailyLimit;
+        record.baselineCount = state.settings.baselineCount;
+        record.pricePerCigarette = state.settings.pricePerCigarette;
+        if (record.previousSource === 'baseline' && record.count === 0) record.previousCount = state.settings.baselineCount;
+        record.updatedAt = Date.now();
+        saveState(); renderApp(); showToast('تنظیمات ذخیره شد.');
+      }
+    });
+
+    function installApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.finally(() => { deferredInstallPrompt = null; });
+        return;
+      }
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (isIOS) showToast('در Safari: دکمه Share را بزن و «Add to Home Screen» را انتخاب کن.');
+      else showToast('از منوی مرورگر گزینه «افزودن به صفحه اصلی» یا «Install app» را انتخاب کن.');
+    }
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      const installButton = document.getElementById('install-app');
+      if (installButton) installButton.classList.remove('hidden');
+    });
+    window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; showToast('نفس تازه به صفحه اصلی اضافه شد.'); });
+
+    function setupManifest() {
+      try {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="30" fill="#131d35"/><circle cx="64" cy="64" r="37" fill="#4fd1c5" opacity=".18"/><path d="M64 25C46 42 36 54 36 68a28 28 0 0 0 56 0C92 54 82 42 64 25Z" fill="#4fd1c5"/></svg>`;
+        const icon = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+        const manifest = { name:'نفس تازه', short_name:'نفس تازه', description:'همراه کاهش تدریجی مصرف سیگار', start_url:location.href.split('#')[0], scope:location.href.split('#')[0].replace(/[^/]*$/, ''), display:'standalone', background_color:'#090e1b', theme_color:'#0b1020', lang:'fa', dir:'rtl', icons:[{src:icon,sizes:'any',type:'image/svg+xml',purpose:'any maskable'}] };
+        const blob = new Blob([JSON.stringify(manifest)], { type:'application/manifest+json' });
+        document.getElementById('dynamic-manifest').href = URL.createObjectURL(blob);
+      } catch (error) { /* اجرای اصلی برنامه به manifest وابسته نیست. */ }
+    }
+
+    function startSplash() {
+      const startAt = Date.now();
+      const duration = 10000;
+      const quote = getDailyQuote();
+      document.getElementById('splash-quote-text').textContent = quote.text;
+      document.getElementById('splash-quote-source').textContent = quote.source;
+      const splash = document.getElementById('splash');
+      const finish = () => {
+        if (splashInterval) clearInterval(splashInterval);
+        splashInterval = null;
+        splash.classList.add('leaving');
+        document.getElementById('app-shell').classList.remove('hidden');
+        document.getElementById('bottom-nav').classList.remove('hidden');
+        setTimeout(() => { splash.style.display = 'none'; }, 400);
+      };
+      document.getElementById('splash-skip').addEventListener('click', finish, { once:true });
+      const tick = () => {
+        const elapsed = Date.now() - startAt;
+        const remaining = Math.max(0, duration - elapsed);
+        document.getElementById('splash-progress-fill').style.width = `${Math.min(100, elapsed / duration * 100)}%`;
+        document.getElementById('splash-countdown').textContent = `${digits(Math.ceil(remaining / 1000))} ثانیه`;
+        if (remaining <= 0) finish();
+      };
+      tick();
+      splashInterval = setInterval(tick, 100);
+    }
+
+    function init() {
+      rolloverIfNeeded();
+      setupManifest();
+      renderApp();
+      setInterval(() => {
+        const oldDate = state.currentDate;
+        rolloverIfNeeded();
+        if (state.currentDate !== oldDate) renderApp();
+        else updateLiveBits();
+      }, 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          const oldDate = state.currentDate;
+          rolloverIfNeeded();
+          if (state.currentDate !== oldDate) renderApp();
+          else updateLiveBits();
+        }
+      });
+      startSplash();
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>
